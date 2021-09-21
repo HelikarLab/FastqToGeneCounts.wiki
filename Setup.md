@@ -88,3 +88,9 @@ You do not need to edit any further files. Snakemake will pull the configuration
 <br>
 
 Once these steps are complete, the workflow should be prepared to execute. Continue to the next page to execute the workflow.
+
+<br>
+<br>
+
+[Go back to Download](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Download)
+[Go forward to Running](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Running)
