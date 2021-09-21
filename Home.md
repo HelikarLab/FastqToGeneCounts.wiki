@@ -16,7 +16,7 @@ This is a [snakemake](https://snakemake.readthedocs.io/en/stable/) workflow that
 Ultimately, the results of this project will be a series of `.fastq.gz` files available, along with reports from FastQC and MultiQC. The `.fastq.gz` files may be used in further analysis
 
 ### Sections
-1. (Getting started)[Getting-Started]
+1. (Getting started)[https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Getting-Started]
 2. Downloading
 3. Installing
 4. Running 
