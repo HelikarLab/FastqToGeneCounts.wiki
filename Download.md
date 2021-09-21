@@ -15,3 +15,10 @@ On almost all high-performance clusters, conda is already installed. If it is no
 [CookieCutter](https://pypi.org/project/cookiecutter/) is a python package that sets up configuration files from project templates.
 
 Execute `pip install cookiecutter` to install it. It is required later for setting up a [snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles)
+
+
+<br>
+<br>
+
+[Go back to the Home Page](https://github.com/JoshLoecker/FastqToGeneCounts/wiki)
+[Continue to Setup](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Setup)
