@@ -20,5 +20,5 @@ Execute `pip install cookiecutter` to install it. It is required later for setti
 <br>
 <br>
 
-[Go back to the Home Page](https://github.com/JoshLoecker/FastqToGeneCounts/wiki)
+[Go back to the Home Page](https://github.com/JoshLoecker/FastqToGeneCounts/wiki) <br>
 [Continue to Setup](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Setup)

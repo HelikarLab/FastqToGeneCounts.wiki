@@ -92,5 +92,5 @@ Once these steps are complete, the workflow should be prepared to execute. Conti
 <br>
 <br>
 
-[Go back to Download](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Download)
+[Go back to Download](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Download) <br>
 [Go forward to Running](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Running)
