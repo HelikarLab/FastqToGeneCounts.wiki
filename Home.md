@@ -2,7 +2,7 @@
 
 <b>This section is partially completed, please check back later</b><br><br>
 
-This is a <a href="https://snakemake.readthedocs.io/en/stable/" target="_blank">snakemake</a> workflow that aims to do several things, using as much parallelization as possible: 
+This is a [snakemake](https://snakemake.readthedocs.io/en/stable){:target="_blank"} workflow that aims to do several things, using as much parallelization as possible: 
 1. Given a CSV file containing: <a href="https://www.ncbi.nlm.nih.gov/sra" target="_blank">SRR Codes</a>, a target output name, and <a href="https://www.illumina.com/science/technology/next-generation-sequencing/plan-experiments/paired-end-vs-single-read.html" target="_blank">Paired End or Single End</a> reads
 2. Generate genome files using <a href="https://physiology.med.cornell.edu/faculty/skrabanek/lab/angsd/lecture_notes/STARmanual.pdf" target="_blank">STAR</a>
 3. Download each SRR code in parallel using <a href="https://www.ncbi.nlm.nih.gov/sra/docs/sradownload/" target="_blank">prefetch</a>
