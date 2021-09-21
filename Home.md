@@ -17,6 +17,6 @@ Ultimately, the results of this project will be a series of `.fastq.gz` files av
 
 ### Sections
 1. (Getting started)[https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Getting-Started]
-2. Downloading
-3. Installing
-4. Running 
+2. (Downloading)[https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Downloading]
+3. (Installing)[https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Installing]
+4. (Running)[https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Running]
