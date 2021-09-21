@@ -1,7 +1,5 @@
 # Welcome to the FastqToGeneCounts wiki!
 
-<b>This section is partially completed, please check back later</b><br><br>
-
 This is a [snakemake](https://snakemake.readthedocs.io/en/stable/) workflow that aims to do several things, using as much parallelization as possible: 
 1. Given a CSV file containing: [SRR Codes](https://www.ncbi.nlm.nih.gov/sra), a target output name, and [Paired End or Single End](https://www.illumina.com/science/technology/next-generation-sequencing/plan-experiments/paired-end-vs-single-read.html) reads
 2. Generate genome files using [STAR](https://physiology.med.cornell.edu/faculty/skrabanek/lab/angsd/lecture_notes/STARmanual.pdf)
