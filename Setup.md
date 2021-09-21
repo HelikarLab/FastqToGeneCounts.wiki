@@ -1,25 +1,9 @@
-### This page is not yet complete
-
 ## Overview
-This section of the wiki will demonstrate how to download not only this workflow, but also other items required to execute the workflow
+This is a fairly in-depth explanation on what needs to be done to execute the workflow. The general overview is:
+1. Create a conda environment that contains the snakemake and mamba packages
+2. Create a [snakemake profile](https://github.com/Snakemake-Profiles/doc)
+3. Modify workflow configuration values
 
-## Download
-
-### The workflow
-One the command line, execute `git clone https://github.com/JoshLoecker/FastqToGeneCounts.git` to download this workflow into the current directory under a `FastqToGeneCounts` directory
-
-If you would like to download to a specific directory, simply add this name to the end of the command:<br>
-`git clone https://github.com/JoshLoecker/FastqToGeneCounts a_new_directory`
-
-### Conda
-On almost all high-performance clusters, conda is already installed. If it is not installed on your computer, [follow the guide](https://conda.io/projects/conda/en/latest/user-guide/install/index.html#regular-installation) to install it for your system.
-
-### CookieCutter
-[CookieCutter](https://pypi.org/project/cookiecutter/) is a python package that sets up configuration files from project templates.
-
-Execute `pip install cookiecutter` to install it. It is required later for setting up a [snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles)
-
-## Setup
 ### Conda Environment
 NOTE: These steps can take quite a long time
 <br>
@@ -28,7 +12,7 @@ Choose a name for your conda environment. This tutorial wil be using `snakemake`
 
 1. Create a conda environment: `conda create -n snakemake`. Optionally, you can change the default location of the conda environment by following the prompt
 2. Activate the conda environment: `conda activate snakemake`
-3. Install mamba: `conda install -n snakemake -c conda-forge mamba`. This is [recommended by Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html), as Mamba is much faster, and Conda occationally has issues installing the most recent Snakemake version. 
+3. Install mamba: `conda install -n snakemake -c conda-forge mamba`. This is [recommended by Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html), as Mamba is much faster, and Conda occationally has issues installing the most recent Snakemake version.
 4. Install snakemake: `mamba install -c bioconda -c conda-forge snakemake`
 5. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen. The most recent version can be seen here
 
@@ -42,8 +26,8 @@ Snakemake's profiles will allow us to submit jobs to slurm without having to wri
 1. Create the following directory with: `mkdor -p ~/.config/snakemake/slurm`
 2. Create a configuration file: `touch ~/.config/snakemake/slurm/config.yaml`
 3. Copy and paste the following contents into the `config.yaml` file:
-   1. Change values as you like, but the ones listed here are generally good to go
-   2. If you do decide to change value, **DO NOT** modify `use-conda`, `use-envmodules`, or `conda-frontend`. If these values are changed away from their current setting, snakemake **WILL** break
+    1. Change values as you like, but the ones listed here are generally good to go
+    2. If you do decide to change value, **DO NOT** modify `use-conda`, `use-envmodules`, or `conda-frontend`. If these values are changed away from their current setting, snakemake **WILL** break
 ```yaml
 # Default Values
 restart-times: 3
@@ -81,7 +65,7 @@ GENERATE_GENOME:
 ```
 
 1. `MASTER_CONTROL`: The master control file you have. It is a CSV file, consisting of SRR codes, tissue/tag names, and a PE/SE column. An example file is as follows:
-   
+
 | SRR | tissue/tag | Paired End or Single End |
 | :---: | :----------: | :------------------------: |
 | SRR14231328 | naiveB_S1R1 | PE |
@@ -91,7 +75,7 @@ GENERATE_GENOME:
 | SRR14231330 | nsmB_S1R1 | PE |
 | SRR14231331 | nsmB_S1R2 | PE |
 
-3. `ROOTDIR`: The root directory the results should be placed in. This is most likely going to be in your `/work` folder 
+3. `ROOTDIR`: The root directory the results should be placed in. This is most likely going to be in your `/work` folder
 4. `PERFORM_TRIM`: Should trim be performed? (Note: This value must be True or False. It can be capital or lowercase, the workflow will interpret it correctly)
 5. `GENOME_SAVE_DIR`: The directory the genome directory should be saved/output to. This should be under your `/work` folder
 6. `GENOME_FASTA_FILE`: The input genome fasta file that has been previously downloaded. This is most likely located under the `/work` folder as well
