@@ -16,7 +16,7 @@ You can test if Conda is installed by executing `conda --version`.
 ### CookieCutter
 [CookieCutter](https://pypi.org/project/cookiecutter/) is a python package that sets up configuration files from project templates. Test if it is installed by executing `cookiecutter --version`.
 
-If CookieCutter is not installed, execute `pip install cookiecutter` to install it. It is required later for setting up a [snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles)
+if CookieCutter is not installed, this is not a problem. It will be installed durin the [Setup](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Setup) portion of this guide
 
 
 <br>

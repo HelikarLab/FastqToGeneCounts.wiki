@@ -23,7 +23,8 @@ Choose a name for your conda environment. This tutorial wil be using `snakemake`
    2. `install`: Install a package
    3. `-c bioconda -c conda-forge`: Use the bioconda and conda-forge packages
    4. `snakemake`: The package to install
-5. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen.
+5. Install CookieCutter (if it was not already installed): `pip install cookiecutter`
+6. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen. The most recent version can be seen here
 
 ### Snakemake Profile Setup
 ([Reference](http://bluegenes.github.io/Using-Snakemake_Profiles/))
@@ -32,19 +33,18 @@ This section will assume you are setting up profiles for SLURM. If you are not, 
 
 Snakemake's profiles will allow us to submit jobs to slurm without having to write SLURM scripts.
 
-1. Create the following directory with: `mkdor -p ~/.config/snakemake/slurm`
-2. Create a configuration file: `touch ~/.config/snakemake/slurm/config.yaml`
-3. Copy and paste the `config.yaml` file below:
-    1. Change values as you like, but the ones listed here are generally good to go
-    2. If you do decide to change value, **DO NOT** modify `use-conda`, `use-envmodules`, or `conda-frontend`. If these values are changed away from their current setting, snakemake **WILL** break
-4. Execute `cookiecutter https://github.com/Snakemake-Profiles/slurm.git`, and follow the prompts to create the profile
-   1. In this example, the profile name is `slurm`.
-   2. The partition or cluster name is `batch`
-5. Once this is done, create a new file named `cluster_config.yaml`
-   1. Enter the data under the `# cluster_config.yaml` into it
+1. Create the following directory with: `mkdir -p ~/.config/snakemake/`
+2. Change to this directory, and execute the following: `cookiecutter https://github.com/Snakemake-Profiles/slurm.git`
+   1. You do not have to enter any specific details, simply press enter until this specific setup is complete
+3. Copy and paste the contents of the "`config.yaml codeblock`" codeblock into the `config.yaml` file
+4. Change values as you like, but the ones listed are generally good-to-go
+5. If you do decide to change value, **DO NOT** modify `use-conda`, or `conda-frontend`. If these values are changed away from their current setting, snakemake **WILL** break
+6. Once this is done, create a new file named `cluster_config.yaml`
+   1. Enter the data under the `# cluster_config.yaml codeblock` into it
+   2. This will define where output from SLURM will go. It does not need to be changed, however, feel free to change it if you would like
    
 ```yaml
-# config.yaml
+# config.yaml codeblock
 
 # Default Values
 restart-times: 3
@@ -58,26 +58,51 @@ latency-wait: 60
 # User-modified settings
 jobs: 50
 printshellcmds: True
-max-jobs-per-second: 5  # Default is 1 job per second
+max-jobs-per-second: 10  # Default is 1 job per second
 
 # DO NOT MODIFY THESE VALUES
 # Snakemake will break if these are changed from their current setting
 use-conda: True
-use-envmodules: True
 conda-frontend: mamba
 ```
 
 ```yaml
 # cluster_config.yaml
 
-__default__:
-    account:  # your HCC username
-    partition: batch # the partition you use (should not need to change)
-    mail-user:  # your email (optional!)
-    time: 360 # default time (in minutes, currently 6 hours, should not need to change)
-    nodes: 1  # should not need to change
-    ntasks: 40  # Can increase up to 
-    mem: 25GB # default memory
+__default__ :
+   ntasks    : "1"
+   cpus-per-task : "{threads}"
+   nodes     : "1"
+   output    : "logs/{rule}/{rule}.output"
+   error     : "logs/{rule}/{rule}.output"
+
+distribute_init_files:
+   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
+   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
+
+prefetch_fastq:
+   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.srr_code}.output"
+   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.srr_code}.output"
+
+fastqc_dump_fastq:
+   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
+   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
+
+trim:
+   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
+   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
+
+fastqc_trim:
+   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
+   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
+
+star_align:
+   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
+   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
+
+multiqc:
+   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.output"
+   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.output"
 ```
 
 ### Workflow Configuration
