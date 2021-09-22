@@ -28,7 +28,15 @@ Snakemake's profiles will allow us to submit jobs to slurm without having to wri
 3. Copy and paste the following contents into the `config.yaml` file:
     1. Change values as you like, but the ones listed here are generally good to go
     2. If you do decide to change value, **DO NOT** modify `use-conda`, `use-envmodules`, or `conda-frontend`. If these values are changed away from their current setting, snakemake **WILL** break
+4. Execute `cookiecutter https://github.com/Snakemake-Profiles/slurm.git`, and follow the prompts to create the profile
+   1. In this example, the profile name is `slurm`.
+   2. The partition or cluster name is `batch`
+5. Once this is done, create a new file named `cluster_config.yaml`
+   1. Enter the data under the `# cluster_config.yaml` into it
+   
 ```yaml
+# config.yaml
+
 # Default Values
 restart-times: 3
 jobscript: "slurm-jobscript.sh"
@@ -48,6 +56,19 @@ max-jobs-per-second: 5  # Default is 1 job per second
 use-conda: True
 use-envmodules: True
 conda-frontend: mamba
+```
+
+```yaml
+# cluster_config.yaml
+
+__default__:
+    account:  # your HCC username
+    partition: batch # the partition you use (should not need to change)
+    mail-user:  # your email (optional!)
+    time: 360 # default time (in minutes, currently 6 hours, should not need to change)
+    nodes: 1  # should not need to change
+    ntasks: 40  # Can increase up to 
+    mem: 25GB # default memory
 ```
 
 ### Workflow Configuration
