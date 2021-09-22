@@ -11,10 +11,12 @@ If you would like to download to a specific directory, simply add this name to t
 ### Conda
 On almost all high-performance clusters, conda is already installed. If it is not installed on your computer, [follow the guide](https://conda.io/projects/conda/en/latest/user-guide/install/index.html#regular-installation) to install it for your system.
 
-### CookieCutter
-[CookieCutter](https://pypi.org/project/cookiecutter/) is a python package that sets up configuration files from project templates.
+You can test if Conda is installed by executing `conda --version`. 
 
-Execute `pip install cookiecutter` to install it. It is required later for setting up a [snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles)
+### CookieCutter
+[CookieCutter](https://pypi.org/project/cookiecutter/) is a python package that sets up configuration files from project templates. Test if it is installed by executing `cookiecutter --version`.
+
+If CookieCutter is not installed, execute `pip install cookiecutter` to install it. It is required later for setting up a [snakemake profile](https://snakemake.readthedocs.io/en/stable/executing/cli.html#profiles)
 
 
 <br>
