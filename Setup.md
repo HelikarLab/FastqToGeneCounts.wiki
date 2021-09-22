@@ -13,7 +13,16 @@ Choose a name for your conda environment. This tutorial wil be using `snakemake`
 1. Create a conda environment: `conda create -n snakemake`. Optionally, you can change the default location of the conda environment by following the prompt
 2. Activate the conda environment: `conda activate snakemake`
 3. Install mamba: `conda install -n snakemake -c conda-forge mamba`. This is [recommended by Snakemake](https://snakemake.readthedocs.io/en/stable/getting_started/installation.html), as Mamba is much faster, and Conda occationally has issues installing the most recent Snakemake version.
-4. Install snakemake: `mamba install -c bioconda -c conda-forge snakemake`
+   1. `conda`: The conda command
+   2. `install`: Install a package
+   3. `-n snakemake`: Install a package into a specific conda environment
+   4. `-c conda-forge`: Use the conda-forge channel to install the package
+   5. `mamba`: The package to install
+4. Install snakemake using mamba: `mamba install -c bioconda -c conda-forge snakemake`
+   1. `mamba`: The mamba command
+   2. `install`: Install a package
+   3. `-c bioconda -c conda-forge`: Use the bioconda and conda-forge packages
+   4. `snakemake`: The package to install
 5. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen. The most recent version can be seen here
 
 ### Snakemake Profile Setup
