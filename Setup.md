@@ -4,6 +4,17 @@ This is a fairly in-depth explanation on what needs to be done to execute the wo
 2. Create a [snakemake profile](https://github.com/Snakemake-Profiles/doc)
 3. Modify workflow configuration values
 
+### Screen
+Unfortunately, Snakemake does not offer a method of closing the terminal while keeping the jobs running.
+This makes sense, as the main `snakemake --profile slurm` command is tied directly to the terminal process.
+To overcome this, we will simply start a [screen session](https://www.howtogeek.com/662422/how-to-use-linuxs-screen-command/).
+This allows us to close the main terminal window, while keeping our SSH connection/instance alive.
+
+First, set a large scrollback for screen, so we can view more lines after we have detached from the terminal. Execute the following:<br>
+`echo "defscrollback 10000" >> ~/.screenrc`
+
+The [Execution Section](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Running#execution) of the Running page will show more about using screen with snakemake 
+
 ### Conda Environment
 NOTE: These steps can take quite a long time
 <br>
