@@ -40,3 +40,6 @@ After logging into the cluster, execute the following:
 1. `screen -r snakemake`
 2. Your snakemake session is active, with all previous output.
 3. Exit the screen sesion with the steps as described above
+
+[Go back to Setup](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Setup) <br>
+[Return to the Home Page](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Home)
