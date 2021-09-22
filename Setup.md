@@ -23,7 +23,7 @@ Choose a name for your conda environment. This tutorial wil be using `snakemake`
    2. `install`: Install a package
    3. `-c bioconda -c conda-forge`: Use the bioconda and conda-forge packages
    4. `snakemake`: The package to install
-5. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen. The most recent version can be seen here
+5. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen.
 
 ### Snakemake Profile Setup
 ([Reference](http://bluegenes.github.io/Using-Snakemake_Profiles/))
