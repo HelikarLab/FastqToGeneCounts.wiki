@@ -34,7 +34,7 @@ Snakemake's profiles will allow us to submit jobs to slurm without having to wri
 
 1. Create the following directory with: `mkdor -p ~/.config/snakemake/slurm`
 2. Create a configuration file: `touch ~/.config/snakemake/slurm/config.yaml`
-3. Copy and paste the following contents into the `config.yaml` file:
+3. Copy and paste the `config.yaml` file below:
     1. Change values as you like, but the ones listed here are generally good to go
     2. If you do decide to change value, **DO NOT** modify `use-conda`, `use-envmodules`, or `conda-frontend`. If these values are changed away from their current setting, snakemake **WILL** break
 4. Execute `cookiecutter https://github.com/Snakemake-Profiles/slurm.git`, and follow the prompts to create the profile
