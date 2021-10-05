@@ -6,7 +6,7 @@ This is a fairly in-depth explanation on what needs to be done to execute the wo
 
 ### Screen
 Unfortunately, Snakemake does not offer a method of closing the terminal while keeping the jobs running.
-This makes sense, as the main `snakemake --profile slurm` command is tied directly to the terminal process.
+This makes sense, as the main `snakemake --profile slurm` command is tied directly to the main terminal process.
 To overcome this, we will simply start a [screen session](https://www.howtogeek.com/662422/how-to-use-linuxs-screen-command/).
 This allows us to close the main terminal window, while keeping our SSH connection/instance alive.
 
@@ -67,7 +67,7 @@ local-cores: 1
 latency-wait: 60
 
 # User-modified settings
-jobs: 50
+jobs: 100
 printshellcmds: True
 max-jobs-per-second: 10  # Default is 1 job per second
 
@@ -81,6 +81,7 @@ conda-frontend: mamba
 # cluster_config.yaml
 
 __default__ :
+   job-name  : "{rule}.{wildcards}"
    ntasks    : "1"
    cpus-per-task : "{threads}"
    nodes     : "1"
@@ -122,15 +123,18 @@ When the workflow was first downloaded (from [The Workflow](https://github.com/J
 Six lines should be modified in this file. They are listed below, and their explanations are also below (the final option under `GENERATE_GENOME` does not need to be modified)
 ```yaml
 MASTER_CONTROL: "controls/master_control.csv"
+DUMP_FASTQ_FILES: "results/dump_fastq_input"
 ROOTDIR: "results"
 PERFORM_TRIM: True  # True or False (boolean)
+PERFORM_PREFETCH: False
+
 GENERATE_GENOME:
   GENOME_SAVE_DIR: "genome/star"
   GENOME_FASTA_FILE: "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa"
   GTF_FILE: "genome/Homo_sapiens.GRCh38.104.gtf"
 ```
 
-1. `MASTER_CONTROL`: The master control file you have. It is a CSV file, consisting of SRR codes, tissue/tag names, and a PE/SE column. An example file is as follows:
+1. `MASTER_CONTROL`: The master control file you have. It is a CSV file, consisting of SRR codes, tissue/tag names, and a PE/SE column. It is **NOT** required if you have `PERFORM_PREFETCH` set to false. An example file is as follows:
 
 | SRR | tissue/tag | Paired End or Single End |
 | :---: | :----------: | :------------------------: |
@@ -141,11 +145,13 @@ GENERATE_GENOME:
 | SRR14231330 | nsmB_S1R1 | PE |
 | SRR14231331 | nsmB_S1R2 | PE |
 
+2. `DUMP_FASTQ_FILES`: This option is only rqeuired if you have set `PERFORM_PREFETCH` to `False`. It is the location at which your input `.fastq.gz` files are located
 3. `ROOTDIR`: The root directory the results should be placed in. This is most likely going to be in your `/work` folder
 4. `PERFORM_TRIM`: Should trim be performed? (Note: This value must be True or False. It can be capital or lowercase, the workflow will interpret it correctly)
-5. `GENOME_SAVE_DIR`: The directory the genome directory should be saved/output to. This should be under your `/work` folder
-6. `GENOME_FASTA_FILE`: The input genome fasta file that has been previously downloaded. This is most likely located under the `/work` folder as well
-7. `GTF_FILE`: The input GTF genome file that has also been previously downloaded. Again, this is most likely located under the `/work` folder.
+5. `PERFORM_PREFETCH`: If you only have the SRR code (from `MASTER_CONTROL`), then this option will download those `.sra` files.
+6. `GENOME_SAVE_DIR`: The directory the genome directory should be saved/output to. This should be under your `/work` folder
+7. `GENOME_FASTA_FILE`: The input genome fasta file that has been previously downloaded. This is most likely located under the `/work` folder as well
+8. `GTF_FILE`: The input GTF genome file that has also been previously downloaded. Again, this is most likely located under the `/work` folder.
 
 <br>
 
