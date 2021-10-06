@@ -85,36 +85,8 @@ __default__ :
    ntasks    : "1"
    cpus-per-task : "{threads}"
    nodes     : "1"
-   output    : "logs/{rule}/{rule}.output"
-   error     : "logs/{rule}/{rule}.output"
-
-distribute_init_files:
    output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
    error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
-
-prefetch_fastq:
-   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.srr_code}.output"
-   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.srr_code}.output"
-
-fastqc_dump_fastq:
-   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
-   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
-
-trim:
-   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
-   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
-
-fastqc_trim:
-   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
-   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.{wildcards.PE_SE}.output"
-
-star_align:
-   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
-   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.{wildcards.tag}.output"
-
-multiqc:
-   output : "logs/{rule}/{rule}.{wildcards.tissue_name}.output"
-   error  : "logs/{rule}/{rule}.{wildcards.tissue_name}.output"
 ```
 
 ### Workflow Configuration
