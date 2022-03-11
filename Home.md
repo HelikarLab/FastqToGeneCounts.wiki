@@ -8,10 +8,13 @@ This is a [snakemake](https://snakemake.readthedocs.io/en/stable/) workflow that
 5. Optionally trim the resulting `.fastq.gz` files (using [Trim Galore](https://www.bioinformatics.babraham.ac.uk/projects/trim_galore/))
 6. Perform [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) on the parallel-fastq-dump files, and optionally on the resulting trimmed files
 7. Perform STAR align on files from parallel-fastq-dump (or trim) files to the generated genome files
-8. Perform [MultiQC](https://multiqc.info), using the files from parallel-fastq-dump, FastQC, and STAR algner
+8. Optionally get RNAseqMetrics using Picard
+9. Optionally get insert sizes using Picard
+10. Optionally get fragment sizes using RSeQC
+11. Perform [MultiQC](https://multiqc.info), using the files from parallel-fastq-dump, FastQC, and STAR aligner
+12. Organize a MADRID_inputs file that can be directly interfaced with https://github.com/HelikarLab/MADRID to aid with metabolic drug discovery and repurposing. 
 
-
-Ultimately, the results of this project will be a series of `.fastq.gz` files available, along with reports from FastQC and MultiQC. The `.fastq.gz` files may be used in further analysis
+This pipeline is primarily designed to interface the GEO Database with MADRID, and should be run in a high-performance computing cluster, as the memory requirement is quite high to use STAR (about 40GB for the human genome). Even if you do not plan to use MADRID, if your goal is to align fastq files from bulk RNA-seq, perform essential quality control, and output gene counts files from STAR for transcription-based model construction such as Differential Gene Expression Analysis, this pipeline could be of service. 
 
 ### Sections
 1. [Download](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Download)
