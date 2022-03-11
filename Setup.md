@@ -3,6 +3,7 @@ This is a fairly in-depth explanation on what needs to be done to execute the wo
 1. Create a conda environment that contains the snakemake and mamba packages
 2. Create a [snakemake profile](https://github.com/Snakemake-Profiles/doc)
 3. Modify workflow configuration values
+OR follow the slides here for a slightly alternative approach: https://docs.google.com/presentation/d/1gxlxbIObhxitgrPLp7lByYFwrFhEdvEm4mILmygAATY/edit#slide=id.g11366b6085b_0_0
 
 ### Screen
 Unfortunately, Snakemake does not offer a method of closing the terminal while keeping the jobs running.
@@ -10,10 +11,12 @@ This makes sense, as the main `snakemake --profile slurm` command is tied direct
 To overcome this, we will simply start a [screen session](https://www.howtogeek.com/662422/how-to-use-linuxs-screen-command/).
 This allows us to close the main terminal window, while keeping our SSH connection/instance alive.
 
+Alternatively, you can run snakemake in a bash script submitted to SLURM, as explained in https://docs.google.com/presentation/d/1gxlxbIObhxitgrPLp7lByYFwrFhEdvEm4mILmygAATY/edit#slide=id.g11366b6085b_0_0
+
 First, set a large scrollback for screen, so we can view more lines after we have detached from the terminal. Execute the following:<br>
 `echo "defscrollback 10000" >> ~/.screenrc`
 
-The [Execution Section](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Running#execution) of the Running page will show more about using screen with snakemake 
+The [Execution Section](https://github.com/babessell/FastqToGeneCounts/wiki/Running#execution) of the Running page will show more about using screen with snakemake 
 
 ### Conda Environment
 NOTE: These steps can take quite a long time
@@ -90,34 +93,69 @@ __default__ :
 ```
 
 ### Workflow Configuration
-When the workflow was first downloaded (from [The Workflow](https://github.com/JoshLoecker/FastqToGeneCounts/wiki/Download-and-Setup#the-workflow) section), a `snakemake_configuration.yaml` file was downloaded. Open this in your favorite text editor.
+When the workflow was first downloaded (from [The Workflow](https://github.com/HelikarLab/FastqToGeneCounts/wiki/Download-and-Setup#the-workflow) section), a `snakemake_configuration.yaml` file was downloaded. Open this file and change the values to your needs. To make the BED_FILE, RRNA_INTERVAL_LIST, and REF_FLAT_FILE see slides 3 and 4 at https://docs.google.com/presentation/d/1gxlxbIObhxitgrPLp7lByYFwrFhEdvEm4mILmygAATY/edit#slide=id.g111a3589bd3_0_0 with examples for human reference genome. 
 
-Six lines should be modified in this file. They are listed below, and their explanations are also below (the final option under `GENERATE_GENOME` does not need to be modified)
 ```yaml
-MASTER_CONTROL: "controls/master_control.csv"
-DUMP_FASTQ_FILES: "results/dump_fastq_input"
-ROOTDIR: "results"
-PERFORM_TRIM: True  # True or False (boolean)
-PERFORM_PREFETCH: False
+# Modify these settings to reflect your paths
+MASTER_CONTROL: "controls/master_control.csv"  # csv with srr, sampleName_SXRYrZ, layout, prep method
+ROOTDIR: "results" # redirect output root directory
+DUMP_FASTQ_FILES: "results/dump_fastq_input" # downloaded fastq output file location
+REF_FLAT_FILE: "genome/refFlat_GRCh38.105.txt"  # reflat file location built from gtf, for RNAseq metrics option
+RRNA_INTERVAL_LIST: "genome/GRCh38.p5.rRNA.interval_list"  # rrna interval list file location, for RNAseq metrics
+BED_FILE: "genome/Homo_sapiens.GRCh38.105.bed"  # reference bedfile build from GTF for RSEQC option 
+
+# Quality Control Options
+PERFORM_TRIM: True  # True or False -- trim adapters prior to aligning
+PERFORM_SCREEN: True # True or False -- screen against different genomes for contamination
+PERFORM_GET_RNASEQ_METRICS: True # True or False -- get more information about RNA reads (requires a REF_FLAT_FILE, and RRNA_RNA_INTERVAL_LIST!)
+
+# Additional options
+PERFORM_PREFETCH: True  # True or False -- prefetch sra files before writing to fastq (True if pulling sra directly from GEO Database)
+PERFORM_GET_INSERT_SIZE: False # True or False 
+PERFORM_GET_FRAGMENT_SIZE: True # True or False (required for zFPKM calculation, requires a BED_FILE!)
 
 GENERATE_GENOME:
+  # The full path where the genome generation data should be saved
+  # This step will most likely not need to be performed
+  # The genome is currently generated, do not change this unless necessary
   GENOME_SAVE_DIR: "genome/star"
+
+  # The full input path of the genome fasta file and the GTF file
+  # These files are currently present, and any user can read from these files
+  # These values should not need to be changed unless necessary
   GENOME_FASTA_FILE: "genome/Homo_sapiens.GRCh38.dna.primary_assembly.fa"
-  GTF_FILE: "genome/Homo_sapiens.GRCh38.104.gtf"
+  GTF_FILE: "genome/Homo_sapiens.GRCh38.105.gtf"
 ```
 
-1. `MASTER_CONTROL`: The master control file you have. It is a CSV file, consisting of SRR codes, tissue/tag names, and a PE/SE column. It is **NOT** required if you have `PERFORM_PREFETCH` set to false. An example file is as follows:
+1. `MASTER_CONTROL`: The master control file you have. It is a CSV file, consisting of a column with SRR codes, a column with tissue names with study (or batch) number, replicate number, and if applicable, run number, a column with library layouts, and a library preparation column . It is **NOT** required if you have `PERFORM_PREFETCH` set to false ( in which case you would provide the .sra files yourself. An example file is as follows (note the that header should be excluded in your file):
 
-| SRR | tissue/tag | Paired End or Single End |
-| :---: | :----------: | :------------------------: |
-| SRR14231328 | naiveB_S1R1 | PE |
-| SRR14231329 | naiveB_S1R2 | PE |
-| SRR5110334 | naiveB_S3R1 | SE |
-| SRR5110338 | naiveB_S3R2 | SE |
-| SRR14231330 | nsmB_S1R1 | PE |
-| SRR14231331 | nsmB_S1R2 | PE |
+| SRR | tissue/tag | Paired End or Single End | Library Preparation (Total or polyA/mRNA enriched)
+| :---: | :----------: | :------------------------: | :--------------------------------------------------: |
+| SRR7647658 | naiveB_S1R1 | PE | mRNA |
+| SRR7647700 | naiveB_S1R2 | PE | mRNA |
+| SRR7647769 | naiveB_S1R3 | PE | mRNA |
+| SRR7647808 | naiveB_S1R4 | PE | mRNA |
+| SRR5110334 | naiveB_S2R1 | SE | total |
+| SRR5110338 | naiveB_S2R2 | SE | total |
+| SRR5110342 | naiveB_S2R3 | SE | total |
+| SRR6298332 | nsmB_S1R1 | PE | total |
+| SRR6298303 | nsmB_S1R2 | PE | total |
+| SRR6298366 | nsmB_S1R3 | PE | total |
+| SRR6298274 | nsmB_S1R4 | PE | total |
+| SRR10408536 | m2Macro_S1R1r1 | SE | total |
+| SRR10408537 | m2Macro_S1R1r2 | SE | total |
+| SRR10408538 | m2Macro_S1R1r3 | SE | total |
+| SRR10408539 | m2Macro_S1R1r4 | SE | total |
+| SRR10408540 | m2Macro_S1R2r1 | SE | total |
+| SRR10408541 | m2Macro_S1R2r2 | SE | total |
+| SRR10408542 | m2Macro_S1R2r3 | SE | total |
+| SRR10408543 | m2Macro_S1R2r4 | SE | total |
+| SRR10408544 | m2Macro_S1R3r1 | SE | total |
+| SRR10408545 | m2Macro_S1R3r2 | SE | total |
+| SRR10408546 | m2Macro_S1R3r3 | SE | total |
+| SRR10408547 | m2Macro_S1R3r4 | SE | total |
 
-2. `DUMP_FASTQ_FILES`: This option is only rqeuired if you have set `PERFORM_PREFETCH` to `False`. It is the location at which your input `.fastq.gz` files are located
+2. `DUMP_FASTQ_FILES`: This option is only required if you have set `PERFORM_PREFETCH` to `False`. It is the location at which your input `.fastq.gz` files are located
 3. `ROOTDIR`: The root directory the results should be placed in. This is most likely going to be in your `/work` folder
 4. `PERFORM_TRIM`: Should trim be performed? (Note: This value must be True or False. It can be capital or lowercase, the workflow will interpret it correctly)
 5. `PERFORM_PREFETCH`: If you only have the SRR code (from `MASTER_CONTROL`), then this option will download those `.sra` files.
