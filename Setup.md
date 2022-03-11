@@ -127,7 +127,7 @@ GENERATE_GENOME:
   GTF_FILE: "genome/Homo_sapiens.GRCh38.105.gtf"
 ```
 
-1. `MASTER_CONTROL`: The master control file you have. It is a CSV file, consisting of a column with SRR codes, a column with tissue names with study (or batch) number, replicate number, and if applicable, run number, a column with library layouts, and a library preparation column . It is **NOT** required if you have `PERFORM_PREFETCH` set to false ( in which case you would provide the .sra files yourself. An example file is as follows (note the that header should be excluded in your file):
+1. `MASTER_CONTROL`: The master control file you have. It is a CSV file, consisting of a column with SRR codes, a column with tissue names with study (or batch) number, replicate number, and if applicable, run number, a column with library layouts, and a library preparation column. It is **NOT** required if you have `PERFORM_PREFETCH` set to false ( in which case you would provide the .sra files yourself. An example file is as follows (note the that header should be excluded in your file):
 
 | SRR | tissue/tag | Paired End or Single End | Library Preparation (Total or polyA/mRNA enriched)
 | :---: | :----------: | :------------------------: | :--------------------------------------------------: |
@@ -157,12 +157,39 @@ GENERATE_GENOME:
 
 2. `DUMP_FASTQ_FILES`: This option is only required if you have set `PERFORM_PREFETCH` to `False`. It is the location at which your input `.fastq.gz` files are located
 3. `ROOTDIR`: The root directory the results should be placed in. This is most likely going to be in your `/work` folder
-4. `PERFORM_TRIM`: Should trim be performed? (Note: This value must be True or False. It can be capital or lowercase, the workflow will interpret it correctly)
-5. `PERFORM_PREFETCH`: If you only have the SRR code (from `MASTER_CONTROL`), then this option will download those `.sra` files.
-6. `GENOME_SAVE_DIR`: The directory the genome directory should be saved/output to. This should be under your `/work` folder
-7. `GENOME_FASTA_FILE`: The input genome fasta file that has been previously downloaded. This is most likely located under the `/work` folder as well
-8. `GTF_FILE`: The input GTF genome file that has also been previously downloaded. Again, this is most likely located under the `/work` folder.
-
+4. `REF_FLAT_FILE`: path to a reflat file for your reference genome. Can be made using (change depending on genome you are using):
+> - wget https://hgdownload.cse.ucsc.edu/admin/exe/linux.x86_64/gtfToGenePred # download gtf to reflat converter
+> - chmod =rwx,g+s  ./gtfToGenePred # ./gtfToGenePred enable execution permission
+> - ./gtfToGenePred -genePredExt -geneNameAsName2 genome/Homo_sapiens.GRCh38.105.gtf refFlat.tmp.txt # run
+> - paste <(cut -f 12 refFlat.tmp.txt) <(cut -f 1-10 refFlat.tmp.txt) > genome/refFlat_GRCh38.105.txt # modify for picard to parse correctly
+> - rm refFlat.tmp.txt # delete temp file
+5. `RRNA_INTERVAL_LIST`: path to a ribosomal interval list built from GTF file for Picard's GetRNASeqMetrics command to find rRNA trasncript quantities. Can be made using (change depending on genome you are using):
+> - save https://gist.github.com/ag1805x/55ba0d88f317f63423a4e54adc46eb1f
+> - edit to look like this: https://drive.google.com/drive/u/0/folders/1h8aWJDaqAysdlJwTF_1jSTujfRjNTmvm
+> - save as 'riboInt.sh'
+> - sh riboInt.sh
+6. `BED_FILE`: path to a bedfile for RSeQC, also built from the GTF_FILE corresponding to your reference genome. Can make using (change depending on genome you are using):
+> - cd genome
+> - wget https://sourceforge.net/projects/rseqc/files/BED/Human_Homo_sapiens/hg38_GENCODE.v38.bed.gz/download
+> - mv download hg38_GENCODE.v38.bed.gz
+> - gunzip hg38_GENCODE.v38.bed.gz
+> - sed -i 's/"//g' hg38_GENCODE.v38.bed  # remove quotation marks from exon positions
+> - sed -i 's/chr//g' hg38_GENCODE.v38.bed  # remove “chr” from chromosome indices
+7. `PERFORM_TRIM`: Should trim be performed? True or False
+8. `PERFORM_SCREEN`: Screen against genomes of common contaminants? True or False
+9. `PERFORM_GET_RNASEQ_METRICS`: Use Picard's getRNASeqMetrics? True or False. Requires REF_FLAT and RRNA_INTERVAL_LIST.
+8. `PERFORM_PREFETCH`: If you only have the SRR code (from `MASTER_CONTROL`), then this option will download those `.sra` files.
+9. `PERFORM_GET_INSERT_SIZE`: Get interval size metrics using Picard? True or False
+10. `GET_FRAGMENT_SIZE`: Get fragment sizes with RSeQC? True or False
+11. `GENOME_SAVE_DIR`: path to directory the genome directory should be saved/output to. This should be under your `/work` folder
+12. `GENOME_FASTA_FILE`: The input genome fasta file that has been previously downloaded. This is most likely located under the `/work` folder as well. Can download human genome using:
+> - cd /path/to/genome
+> - wget ftp://ftp.ensembl.org/pub/release-105/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+> - gunzip Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz
+13. `GTF_FILE`: The input GTF genome file that has also been previously downloaded. Again, this is most likely located under the `/work` folder. Can download human genome annotation using:
+> - cd /path/to/genome
+> - wget ftp://ftp.ensembl.org/pub/release-105/gtf/homo_sapiens/Homo_sapiens.GRCh38.105.gtf.gz
+> - gunzip Homo_sapiens.GRCh38.105.gtf.gz
 <br>
 
 You do not need to edit any further files. Snakemake will pull the configurations you have set up in the `snakemake_config.yaml` file.
