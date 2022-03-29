@@ -38,7 +38,7 @@ Choose a name for your conda environment. This tutorial wil be using `snakemake`
    3. `-c bioconda -c conda-forge`: Use the bioconda and conda-forge packages
    4. `snakemake`: The package to install
 5. Install CookieCutter (if it was not already installed): `pip install cookiecutter`
-6. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen. The most recent version can be seen here
+6. Test snakemake: `snakemake --version`. Ensure no errors occur, and the snakemake version is seen. [The most recent version can be seen here](https://snakemake.readthedocs.io/en/stable/project_info/history.html)
 
 ### Snakemake Profile Setup
 ([Reference](http://bluegenes.github.io/Using-Snakemake_Profiles/))
