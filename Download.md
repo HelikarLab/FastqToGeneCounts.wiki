@@ -3,7 +3,7 @@ This is a relatively short section, as it only covers downloading the required c
 
 
 ### The workflow
-One the command line, execute `git clone https://github.com/JoshLoecker/FastqToGeneCounts.git` to download this workflow into the current directory under a `FastqToGeneCounts` directory
+One the command line, execute `git clone https://github.com/HelikarLab/FastqToGeneCounts.git` to download this workflow into the current directory under a `FastqToGeneCounts` directory
 
 If you would like to download to a specific directory, simply add this name to the end of the command:<br>
 `git clone https://github.com/JoshLoecker/FastqToGeneCounts a_new_directory`
